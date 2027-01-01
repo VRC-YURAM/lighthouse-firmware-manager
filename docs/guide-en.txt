@@ -1,0 +1,64 @@
+﻿LIGHTHOUSE  /  Firmware Wizard 3.2
+
+Extract the entire program ZIP to a new folder. Launch LighthouseWizard.exe.
+Keep AuroraCheck.exe in the same folder. Windows 10/11 with .NET Framework 4.8 is recommended.
+Use English or 한국어 in the banner to change the language. The wizard remembers this setting.
+AuroraCheck uses the same language. Windows dialogs and external tool logs use their own language.
+
+Supported models
+A+B   VIVE Tracker 3.0, Tundra Tracker, eteeTracker SteamVR, Valve Index Controller (left or right).
+      Install Aurora (FPGA), Borealis (main), or both.
+B     VIVE Tracker (2018), VIVE Controller (2018). Install Borealis only. The FPGA stays unchanged.
+First-generation VIVE trackers and controllers are unsupported.
+
+Before you begin
+This is an unofficial tool. Firmware updates may affect device operation and warranty.
+The new device selection and firmware routing were tested with simulated USB reports and release
+files. No physical writes or recovery operations were tested. Keep original files and make sure
+you have a recovery method before installing. See the model-specific requirements below.
+
+Before installing, choose Back up device > Full backup. On the four added models, check the
+registration box only if you know the device is running stock firmware. Check the result for
+"Full backup saved and registered for recovery." If registration fails, check the log and do
+not install until you have a recovery method. An FPGA-only backup cannot restore both regions.
+
+Use Restore stock > Load last backup > Next, review the device and files, and confirm.
+If the file has moved, select the original BIN. Do not edit its contents.
+* Tundra Tracker and VIVE Tracker (2018) also offer Get stock files. Downloads are checked
+  against pinned SHA-256 hashes. No third-party firmware is included in this distribution.
+* eteeTracker SteamVR and VIVE Controller (2018) require the full BIN registered with version
+  3.2 on that exact device, PC and Windows account. The wizard checks the hardware ID, serial,
+  build and backup integrity. It cannot independently establish that a personal backup is stock.
+  Keep the Windows profile and records at %LOCALAPPDATA%\Vive3Manager\Stock32 intact.
+  Reinstalling Windows or losing the profile or records may prevent personal backup recovery.
+* VIVE Tracker 3.0 and Index still require a known stock pair.
+Only the FPGA and main firmware are restored. Calibration, radio and bootloader are not written.
+The wizard requires a working normal USB connection.
+
+1. Choose a model or Auto-detect USB. Install SteamVR for its updater, then close SteamVR and
+   other VR tools. Unplug headsets, dongles and other devices. Connect one device with a USB
+   data cable. A mismatch blocks Next. Use Devices to return to the model list.
+2. Check versions. Use Check FPGA only when needed. It may temporarily reconnect a stock device.
+   A failed check does not establish whether Aurora is installed. Choose Back up device before
+   installing. The known Borealis 1.0.0 build 1798393128 does not support USB backup here.
+3. Choose a save location or select the official firmware ZIP for each enabled item. Leave
+   firmware ZIPs compressed. The wizard checks SHA-256 and selects a model-specific file.
+   A full backup can take about 15 minutes. Keep the BIN private. It contains calibration data.
+   Where supported, use Ctrl-click to select both stock FW files for recovery.
+   Convert BIN on the USB screen converts a 512 KiB backup without writing to a device.
+4. Review the model, side, serial number and files. Select the SteamVR folder if needed.
+   Check the confirmation box to enable the action. Switching languages clears confirmation.
+5. Keep power and USB connected until completion. Do not let the PC sleep. If a write fails,
+   copy the log and investigate before retrying. After success, close the wizard and verify
+   wireless tracking in SteamVR. Share the original ZIP to keep personal data private.
+
+Sources and release information
+https://github.com/Nyabsi/Borealis#supported-devices
+https://github.com/Nyabsi/Borealis/wiki/Understanding-the-board-targets
+https://github.com/Nyabsi/Aurora#building
+https://github.com/Nyabsi/Borealis/wiki/Installing
+MPL 2.0 https://mozilla.org/MPL/2.0/
+
+https://github.com/Nyabsi/Borealis/wiki/Restoring-your-device
+https://github.com/tundra-labs/HWID_check
+https://github.com/ZuwaiiVR/LighthouseTrackerDumps
