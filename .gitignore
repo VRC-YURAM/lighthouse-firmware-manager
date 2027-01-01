@@ -1,0 +1,19 @@
+# Device data and tool output
+*.bin
+*.fw
+*.dat
+*.exe
+*.pdb
+*.zip
+*.log
+*.bak
+*.user
+*.suo
+*.tmp
+.vs/
+.env*
+FPGA-results/
+Stock32/
+bin/
+obj/
+dist/
